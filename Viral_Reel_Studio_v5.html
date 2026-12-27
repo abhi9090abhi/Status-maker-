@@ -603,7 +603,7 @@ button:disabled{opacity:.5;cursor:not-allowed}#status{font-size:.8rem;color:#4cc
     S.recording = true; S.paused = true; updatePlayBtn(); $('exportBtn').disabled = true; audioEl.pause(); if (!ov.paused) ov.pause();
     try {
       if (!(window.VideoEncoder && window.VideoFrame)) throw new Error('MP4 export needs Chrome / Edge / Safari 16.4+');
-      const FPS = parseInt($('fpsSel').value, 10) || 30, FR = Math.round(S.dur * FPS), cfg = await pickH264Config(w, h, FPS, (w >= 1080 ? 12000000 : 7000000) * (FPS > 30 ? 1.4 : 1) | 0);
+      const FPS = parseInt($('fpsSel').value, 10) || 30, FR = Math.round(S.dur * FPS), cfg = await pickH264Config(w, h, FPS, (w >= 1080 ? 16000000 : 12000000) * (FPS > 30 ? 1.4 : 1) | 0);
       if (!cfg) throw new Error('No H.264 encoder found on this device');
       let audio = null, hadAudio = !!audioBuf;
       if (audioBuf) { status('Preparing music...'); audio = await encodeAudio(prepareAudio()); }
